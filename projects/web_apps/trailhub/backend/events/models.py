@@ -5,6 +5,7 @@ class Event(models.Model):
     date = models.DateField()
     location = models.CharField(max_length=255)
     entry_url = models.URLField(blank=True)
+    surface = models.CharField(max_length=5, choices=[("road", "Road"), ("trail", "Trail")], default="road")
 
     def __str__(self):
         return f"{self.name} - {self.date}"
