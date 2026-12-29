@@ -1,6 +1,7 @@
+import { Link } from "react-router"
 export default function TrailCard({ trail }) {
     return (
-      <div className="card">
+      <Link className="card" to={`/trails/${trail.id}`}>
         {trail.image && <img src={trail.image} alt="" />}
         <div className="card-body">
           <h3>{trail.name}</h3>
@@ -10,6 +11,6 @@ export default function TrailCard({ trail }) {
             <li>{trail.area}</li>
           </ul>
         </div>
-      </div>
+      </Link>
     )
   }
