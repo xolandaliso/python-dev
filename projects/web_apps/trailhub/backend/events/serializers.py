@@ -20,5 +20,6 @@ class EventSerializer(serializers.ModelSerializer):
             'entry_url',
             'surface',
             'surface_display',
-            'distances'
+            'distances',
+            'image'
         ]
