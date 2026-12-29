@@ -1,0 +1,21 @@
+# linux base image with python
+FROM python:3.12-slim
+
+# no delay for logging 
+ENV PYTHONBUFFERED=1
+
+# set workdir to /app
+WORKDIR /app
+
+# copy reqs to workdir
+COPY requirements.txt .
+
+# do no create pips cache dir
+RUN pip install --no-cache-dir -r requirements.txt
+
+# copy everything to workid
+COPY . .
+
+# fire up django on 0.0.0.0 and expose 8000
+CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+
