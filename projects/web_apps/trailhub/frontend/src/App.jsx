@@ -1,24 +1,13 @@
 import { useEffect, useState } from "react"
 import EventCard from "./EventCard"
+import TrailCard from "./TrailCard"
 import hero from "./assets/cape-town-hero.webp"
 import "./App.css"
 import Reveal from "./Reveal"
+import useFetch from "./useFetch"
 export default function App() {
-  const [events, setEvents] = useState([])
-  const [status, setStatus] = useState("loading")
-
-  useEffect(() => {
-    fetch("/api/events/")
-      .then((res) => {
-        if (!res.ok) throw new Error(res.status)
-        return res.json()
-      })
-      .then((data) => {
-        setEvents(data)
-        setStatus("ready")
-      })
-      .catch(() => setStatus("error"))
-  }, [])
+  const { data: events, status } = useFetch("/api/events/")
+  const { data: trails, status: trailStatus } = useFetch("/api/trails/")
 
   return (
     <>
@@ -60,7 +49,16 @@ export default function App() {
 
         <section id="hikes" className="section">
           <h2>Explore hikes</h2>
-          <p>Trails are coming soon.</p>
+          {trailStatus === "loading" && <p>Loading trails...</p>}
+          {trailStatus === "error" && <p>Could not load trails. Refresh the page to try again.</p>}
+          {trailStatus === "ready" && trails.length === 0 && <p>No trails yet.</p>}
+          <div className="grid">
+            {trails.map((trail, i) => (
+              <Reveal key={trail.id} delay={(i % 3) * 120}>
+                <TrailCard trail={trail} />
+              </Reveal>
+            ))}
+          </div>
         </section>
       </main>
     </>
